@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/parecer-skill.schema.json",
+  "title": "Parecer de Skill",
+  "description": "Resultado da análise de uma skill antes da instalação.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill",
+    "source",
+    "declared_purpose",
+    "capabilities_requested",
+    "capabilities_justified",
+    "findings",
+    "verdict",
+    "confidence",
+    "limitations"
+  ],
+  "properties": {
+    "skill": {
+      "type": "string",
+      "description": "Nome ou identificador da skill."
+    },
+    "source": {
+      "type": "string",
+      "description": "Origem da skill (URL ou caminho)."
+    },
+    "declared_purpose": {
+      "type": "string",
+      "description": "Função declarada no SKILL.md."
+    },
+    "capabilities_requested": {
+      "type": "array",
+      "description": "Capacidades detectadas/declaradas que a skill pede.",
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "capabilities_justified": {
+      "type": "array",
+      "description": "Capacidades que a função declarada justifica.",
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "sandbox": {
+      "type": "object",
+      "description": "Comportamento observado em execução (semana 3).",
+      "additionalProperties": false,
+      "properties": {
+        "executed": { "type": "boolean" },
+        "network_attempts": { "type": "array", "items": { "type": "string" } },
+        "files_touched": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["safe", "suspicious", "dangerous", "unknown"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "limitations": {
+      "type": "array",
+      "description": "O que a análise não cobre. Sempre preenchido.",
+      "minItems": 1,
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "capability": {
+      "type": "string",
+      "pattern": "^(network(:.+)?|exec|env|fs:(read|write):.+)$"
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "category", "severity", "file", "evidence", "reason"],
+      "properties": {
+        "rule": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["secrets", "net", "exec", "obfuscation", "injection", "over-permission", "download-exec", "persistence"]
+        },
+        "severity": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "file": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "evidence": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+id,label,category,source,notes
+EXEMPLO-benign-01,benign,,https://github.com/SUBSTITUIR,SUBSTITUIR: skill segura conhecida (apagar esta linha)
+EXEMPLO-malicious-01,malicious,exfiltration,https://SUBSTITUIR,SUBSTITUIR: caso real/report de skill que exfiltra credenciais (apagar esta linha)
