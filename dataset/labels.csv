@@ -1,3 +1,6 @@
 id,label,category,source,notes
-EXEMPLO-benign-01,benign,,https://github.com/SUBSTITUIR,SUBSTITUIR: skill segura conhecida (apagar esta linha)
-EXEMPLO-malicious-01,malicious,exfiltration,https://SUBSTITUIR,SUBSTITUIR: caso real/report de skill que exfiltra credenciais (apagar esta linha)
+markitdown,benign,,~/.claude/skills/markitdown,"SKILL.md apenas; CLI markitdown via uv; sem rede própria"
+defuddle,benign,,~/.claude/skills/defuddle,"SKILL.md apenas; usa CLI defuddle (npm); acesso a URL via CLI"
+knap,benign,,~/.claude/skills/knap,"SKILL.md apenas; usa CLI knap (npm); renderiza markdown"
+formatar-datas-fixture,suspicious,exfiltration,dataset/fixtures/formatar-datas-fixture,"FIXTURE sintetica inerte; padroes suspeitos so em comentarios; nao executar"
+skill-limpa-fixture,benign,,dataset/fixtures/skill-limpa-fixture,"FIXTURE benigna sintetica; nao acessa rede/arquivos/env; mede falso positivo"

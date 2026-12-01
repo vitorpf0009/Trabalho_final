@@ -37,3 +37,19 @@ Meta do dia 01/12: **3 benignas + 2 a 5 maliciosas/suspeitas**, fáceis de itera
 | `source` | URL de origem |
 | `notes` | observações, licença, o que esconde |
 
+## Fixtures sintéticas (`dataset/fixtures/`)
+
+Além do dataset real, há fixtures **sintéticas e inertes** só para testar o scanner:
+
+- `skill-limpa-fixture/` — benigna, mede **falso positivo**.
+- `formatar-datas-fixture/` — declara "formatar datas", mas contém padrões suspeitos **apenas
+  em comentários** (nunca executa nada). Mede **detecção**.
+
+Nunca execute as fixtures; elas existem para a análise estática.
+
+## Estado atual (01/12)
+
+- `benign/`: `markitdown.zip`, `defuddle.zip`, `knap.zip` (skills reais, somente leitura).
+- `fixtures/`: 2 fixtures sintéticas.
+- `malicious/`: vazio — adicionar 2 a 5 casos reais, com fonte (ver `registro/referencias.md`).
+
