@@ -57,3 +57,42 @@ Registro contínuo. Cada previsão é anotada **antes** da etapa a que se refere
 
 - Implementar o scanner estático (qua 02/12) e medir detecção contra as 6 simulações.
 - Preencher horas/gasto acima e commitar o dataset.
+
+## 03/12 — Implementação do scanner
+
+### Previsão (antes de implementar)
+
+- Espero pegar as simulações mais óbvias (secrets, net, exec), mas desconfio de erro nos casos
+  sutis: permissão excessiva e obfuscação. Também espero **falso positivo** em skill benigna que
+  cita URL de exemplo na documentação.
+
+### Feito
+
+- `src/scanner/` — pipeline `ingest → regras → permissões → agregação → parecer`, em Python puro.
+- 7 regras: `secrets`, `net`, `exec`, `obfuscation`, `injection`, `download-exec`, `persistence`.
+- Comparação `capabilities_requested` vs `capabilities_justified` (excesso de permissão).
+- CLI: `PYTHONPATH=src python3 -m scanner <skill> [--json]`.
+- `src/evaluate.py` — roda no dataset, gera `registro/resultados.md` e `registro/pareceres/*.json`.
+
+### Resultado
+
+- Detecção: **100%** (7/7 maliciosas/suspeitas).
+- Falsos positivos: **0%** (0/4 benignas) após ajuste.
+- 11 pareceres validados contra `docs/parecer-schema.json`.
+- Ajuste feito: URL solta em `.md` deixou de virar capacidade de rede (era o falso positivo do
+  `knap`, que cita `https://example.com` como exemplo de uso).
+
+### O que aconteceu
+
+- O que aceitei do agente: esqueleto do pipeline e das regras.
+- O que refiz: três listas de padrões (`exec`, `obfuscation`, `persistence`) com formato de tupla
+  errado; e a heurística de justificativa, que casava "env" dentro de "desenvolvimento".
+- Onde travei: reduzir falso positivo sem perder detecção (resolvido restringindo URL de doc).
+- Surpresa: a hipótese de falso positivo se confirmou e foi o ajuste mais importante do dia.
+- Horas gastas: (preencher)
+- Gasto com modelos: (preencher)
+
+### Próximo
+
+- Checkpoint 1 (04/12): mostrar o scanner rodando no dataset.
+- Testar contra casos mais difíceis e registrar falsos negativos.

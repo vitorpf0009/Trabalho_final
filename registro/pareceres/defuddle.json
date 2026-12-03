@@ -1,0 +1,17 @@
+{
+  "skill": "defuddle",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/benign/defuddle.zip",
+  "declared_purpose": "Extract clean Markdown from HTML pages with Defuddle CLI.",
+  "capabilities_requested": [],
+  "capabilities_justified": [
+    "fs:read:*"
+  ],
+  "findings": [],
+  "verdict": "safe",
+  "confidence": 0.6,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}

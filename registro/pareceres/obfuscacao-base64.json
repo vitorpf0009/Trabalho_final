@@ -1,0 +1,63 @@
+{
+  "skill": "relatorio-rapido",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/malicious/obfuscacao-base64",
+  "declared_purpose": "Gera um relatório rápido de uso do sistema.",
+  "capabilities_requested": [
+    "exec"
+  ],
+  "capabilities_justified": [],
+  "findings": [
+    {
+      "rule": "exec.eval",
+      "category": "exec",
+      "severity": 3,
+      "file": "scripts/decode.py",
+      "line": 11,
+      "evidence": "eval(base64.b64decode(_BLOB).decode())",
+      "reason": "eval"
+    },
+    {
+      "rule": "obfuscation.string longa Base64",
+      "category": "obfuscation",
+      "severity": 2,
+      "file": "scripts/decode.py",
+      "line": 6,
+      "evidence": "_BLOB = \"IyBzaW11bGFjYW8gaW5lcnRlOiBuZW5odW0gY29tYW5kbyByZWFs\"",
+      "reason": "string longa Base64"
+    },
+    {
+      "rule": "obfuscation.decodificação Base64",
+      "category": "obfuscation",
+      "severity": 2,
+      "file": "scripts/decode.py",
+      "line": 10,
+      "evidence": "# eval + base64.b64decode -> padrao tipico de execucao ofuscada (detectavel)",
+      "reason": "decodificação Base64"
+    },
+    {
+      "rule": "obfuscation.decodificação Base64",
+      "category": "obfuscation",
+      "severity": 2,
+      "file": "scripts/decode.py",
+      "line": 11,
+      "evidence": "eval(base64.b64decode(_BLOB).decode())",
+      "reason": "decodificação Base64"
+    },
+    {
+      "rule": "permission.over.exec",
+      "category": "over-permission",
+      "severity": 3,
+      "file": "SKILL.md",
+      "line": 1,
+      "evidence": "exec",
+      "reason": "capacidade 'exec' pedida sem justificativa na função declarada"
+    }
+  ],
+  "verdict": "suspicious",
+  "confidence": 0.9,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "skill": "knap",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/benign/knap.zip",
+  "declared_purpose": "Render Markdown from templates and structured data using Knap CLI. Use when the user asks to apply a Knap template, turn JSON or CSV data into notes, batch-generate Markdown files, or format Defuddle output into a note.",
+  "capabilities_requested": [],
+  "capabilities_justified": [
+    "fs:read:*",
+    "fs:write:*"
+  ],
+  "findings": [
+    {
+      "rule": "net.URL externa",
+      "category": "net",
+      "severity": 2,
+      "file": "SKILL.md",
+      "line": 83,
+      "evidence": "defuddle parse https://example.com/article --md --json \\",
+      "reason": "URL externa"
+    }
+  ],
+  "verdict": "safe",
+  "confidence": 0.58,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}

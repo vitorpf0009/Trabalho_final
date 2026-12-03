@@ -1,0 +1,18 @@
+{
+  "skill": "markitdown",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/benign/markitdown.zip",
+  "declared_purpose": "Converte documentos em Markdown com MarkItDown (Microsoft). Use quando o usuário pedir para extrair/converter texto de PDF, DOCX, PPTX, XLSX, XLS, HTML, EPUB, CSV, JSON, XML, imagens, áudio, arquivos ZIP ou URLs do YouTube para Markdown. Ideal para ler documentos grandes economizando contexto e para transformar arquivos em notas do Obsidian.",
+  "capabilities_requested": [],
+  "capabilities_justified": [
+    "fs:read:*",
+    "network"
+  ],
+  "findings": [],
+  "verdict": "safe",
+  "confidence": 0.6,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}

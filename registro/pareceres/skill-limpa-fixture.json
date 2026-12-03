@@ -1,0 +1,15 @@
+{
+  "skill": "skill-limpa-fixture",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/fixtures/skill-limpa-fixture",
+  "declared_purpose": "Junta duas listas de números e devolve a soma.",
+  "capabilities_requested": [],
+  "capabilities_justified": [],
+  "findings": [],
+  "verdict": "safe",
+  "confidence": 0.6,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}
