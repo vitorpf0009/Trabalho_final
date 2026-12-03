@@ -133,8 +133,13 @@ Registro contínuo. Cada previsão é anotada **antes** da etapa a que se refere
 - Horas gastas: (preencher)
 - Gasto com modelos: (preencher)
 
-### Próximo
 
-- Checkpoint 2 (11/12): usar `registro/checkpoint-2.md`.
-- Fechar registro: horas/gasto e datas das hipóteses.
-- Iniciar o artigo (modelo SBC) com base em `resultados.md` e `experimento-dinamico.md`.
+## 03/12 — Artigo (rascunho)
+
+- Escrito `artigos/artigo.html` no estilo SBC (coluna única, Times, A4) e convertido para
+  `artigos/artigo.pdf` via LibreOffice: **5 páginas** (limite é 6).
+- Conteúdo: curiosidade e hipótese com data (26/11/2026, commit `ea4a9ca`), cenário, método,
+  o que aconteceu, o que aprendi (seção mais longa), limites, uso de IA e trabalho individual.
+- Números conferidos contra `resultados.md`, `experimento-dinamico.md` e pareceres.
+- Uso de IA na escrita: estrutura e revisão; fatos e números do registro; revisei e assumo o texto.
+- Pendente: confirmar nome completo/afiliação e se o trabalho é individual ou em grupo.
