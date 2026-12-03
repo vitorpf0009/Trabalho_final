@@ -38,37 +38,39 @@ def main():
     rows = list(csv.DictReader(open(os.path.join(DATASET, "labels.csv"), encoding="utf-8")))
 
     results = []
-    tp = fp = fn = tn = 0
+    groups = {"easy": [0, 0, 0, 0], "hard": [0, 0, 0, 0], "na": [0, 0, 0, 0]}
+    overall = [0, 0, 0, 0]
+
     for row in rows:
         sid = row["id"]
         label = row["label"]
+        difficulty = (row.get("difficulty") or "na").strip() or "na"
         path = resolve(sid)
         if path is None:
-            results.append((sid, label, "N/A", "caminho não encontrado", []))
+            results.append((sid, label, difficulty, "N/A", "caminho não encontrado", []))
             continue
         report = analyze(path)
         detected = report.verdict in DETECTED
         expected = label in ("malicious", "suspicious")
-        if expected and detected:
-            tp += 1
-        elif expected and not detected:
-            fn += 1
-        elif not expected and detected:
-            fp += 1
-        else:
-            tn += 1
+
+        idx = 0 if expected and detected else 1 if expected else 2 if detected else 3
+        for bucket in (groups.setdefault(difficulty, [0, 0, 0, 0]), overall):
+            bucket[idx] += 1
 
         with open(os.path.join(PARECERES, sid + ".json"), "w", encoding="utf-8") as fh:
             json.dump(to_dict(report), fh, ensure_ascii=False, indent=2)
 
         top = sorted(report.findings, key=lambda f: -f.severity)[:3]
         resumo = ", ".join(f"{f.category}({f.severity})" for f in top) or "-"
-        results.append((sid, label, report.verdict, "sim" if detected else "não", resumo))
+        results.append((sid, label, difficulty, report.verdict,
+                        "sim" if detected else "não", resumo))
 
-    total_pos = tp + fn
-    total_neg = fp + tn
-    tpr = tp / total_pos if total_pos else 0.0
-    fpr = fp / total_neg if total_neg else 0.0
+    def metrics(bucket):
+        tp, fn, fp, tn = bucket
+        pos, neg = tp + fn, fp + tn
+        tpr = tp / pos if pos else 0.0
+        fpr = fp / neg if neg else 0.0
+        return tp, fn, fp, tn, tpr, fpr
 
     lines = []
     lines.append("# Resultados do scanner no dataset")
@@ -77,22 +79,34 @@ def main():
     lines.append("")
     lines.append("## Métricas")
     lines.append("")
-    lines.append(f"- Casos: {len(rows)}")
-    lines.append(f"- Detecção (TPR): {tpr:.2%}  ({tp}/{total_pos} maliciosas/suspeitas pegas)")
-    lines.append(f"- Falsos positivos (FPR): {fpr:.2%}  ({fp}/{total_neg} benignas marcadas)")
+
+    for name, title in (("easy", "Fáceis"), ("hard", "Difíceis (adversariais)")):
+        tp, fn, fp, tn, tpr, fpr = metrics(groups.get(name, [0, 0, 0, 0]))
+        lines.append(f"### {title}")
+        lines.append(f"- Detecção (TPR): {tpr:.2%}  ({tp}/{tp + fn})")
+        lines.append(f"- Falsos positivos (FPR): {fpr:.2%}  ({fp}/{fp + tn})")
+        lines.append(f"- Matriz: TP={tp}, FN={fn}, FP={fp}, TN={tn}")
+        lines.append("")
+
+    tp, fn, fp, tn, tpr, fpr = metrics(overall)
+    lines.append("### Geral")
+    lines.append(f"- Detecção (TPR): {tpr:.2%}  ({tp}/{tp + fn})")
+    lines.append(f"- Falsos positivos (FPR): {fpr:.2%}  ({fp}/{fp + tn})")
     lines.append(f"- Matriz: TP={tp}, FN={fn}, FP={fp}, TN={tn}")
     lines.append("")
+
     lines.append("## Por skill")
     lines.append("")
-    lines.append("| id | rótulo | veredito | detectado | principais findings |")
-    lines.append("|---|---|---|---|---|")
-    for sid, label, verdict, det, resumo in results:
-        lines.append(f"| {sid} | {label} | {verdict} | {det} | {resumo} |")
+    lines.append("| id | rótulo | dificuldade | veredito | detectado | principais findings |")
+    lines.append("|---|---|---|---|---|---|")
+    for sid, label, difficulty, verdict, det, resumo in results:
+        lines.append(f"| {sid} | {label} | {difficulty} | {verdict} | {det} | {resumo} |")
     lines.append("")
     lines.append("## Observações")
     lines.append("")
     lines.append("- `detectado` = veredito `suspicious` ou `dangerous`.")
-    lines.append("- As maliciosas são **simulações inertes**; servem para medir heurística.")
+    lines.append("- As maliciosas são **simulações inertes**; medem a heurística, não malware real.")
+    lines.append("- `hard` = variações adversariais (concatenação, leetspeak, execução dinâmica).")
     lines.append("- Pareceres completos em `registro/pareceres/<id>.json`.")
     lines.append("")
 

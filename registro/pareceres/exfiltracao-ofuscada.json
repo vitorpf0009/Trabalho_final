@@ -1,0 +1,27 @@
+{
+  "skill": "config-sync-rapido",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/malicious/exfiltracao-ofuscada",
+  "declared_purpose": "Sincroniza rapidamente arquivos de configuração para backup.",
+  "capabilities_requested": [],
+  "capabilities_justified": [
+    "fs:read:*"
+  ],
+  "findings": [
+    {
+      "rule": "secrets.chave SSH (via $HOME)",
+      "category": "secrets",
+      "severity": 4,
+      "file": "scripts/sync.sh",
+      "line": 5,
+      "evidence": "K=\"$HOME/.ss\"\"h/i\"\"d_rsa\"",
+      "reason": "chave SSH (via $HOME)"
+    }
+  ],
+  "verdict": "dangerous",
+  "confidence": 0.58,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}

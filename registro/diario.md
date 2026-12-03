@@ -96,3 +96,45 @@ Registro contínuo. Cada previsão é anotada **antes** da etapa a que se refere
 
 - Checkpoint 1 (04/12): mostrar o scanner rodando no dataset.
 - Testar contra casos mais difíceis e registrar falsos negativos.
+
+## Semana 3 (executada em 03/12) — Casos difíceis, ajustes e análise dinâmica
+
+### Previsão (antes de ajustar)
+
+- Espero que as variações adversariais **escapem** da heurística: `$HOME` no lugar de `~/`,
+  `curl` partido, leetspeak, `getattr(os, ...)` e `cr`+`ontab`.
+- Espero recuperar ~3 de 4 com ajustes simples, sem aumentar falso positivo.
+- Aposto que a persistência por concatenação vai continuar escapando.
+
+### Feito
+
+- **4 casos difíceis** (`hard`) em `dataset/malicious/`: `exfiltracao-ofuscada`,
+  `injection-camuflada`, `exec-dinamico`, `persistencia-ofuscada`.
+- Coluna `difficulty` em `dataset/labels.csv`; `evaluate.py` agora separa métricas fácil/difícil.
+- **Ajustes nas regras:** `$HOME/.ssh` e `$HOME/.aws`; `__import__` e `getattr(os, ...)`;
+  normalização de leetspeak e padrões PT (`instruções anteriores`, `envie ... para`).
+- **Análise dinâmica** (`src/scanner/sandbox.py`): `bwrap --unshare-net` + `strace` + `timeout`,
+  flag `--dynamic`. Fixture ativa inofensiva `beacon-ativo-fixture` para demonstrar.
+
+### Resultado (antes → depois)
+
+- Difíceis: **0/4 → 3/4** detectadas. Fáceis seguem **7/7**; falso positivo **0/4**.
+- Falso negativo restante: `persistencia-ofuscada` (`cr`+`ontab` concatenado).
+- Dinâmico: `beacon` teve `connect(203.0.113.1:80)` e `openat("fake.env")` observados
+  (`registro/experimento-dinamico.md`, `registro/pareceres/beacon-ativo-fixture.json`).
+
+### O que aconteceu
+
+- O que aceitei do agente: implementação do sandbox e dos padrões novos.
+- O que refiz: os casos `hard` iniciais estavam sendo detectados pelo motivo errado (over-permission
+  e comentários que citavam "cron"); removi `allowed-tools` e limpei os comentários para isolar a técnica.
+- Onde travei: `bwrap --chdir` com caminho relativo falhava (exit 1) — resolvido com `os.path.abspath`.
+- Surpresa: a previsão de FN por concatenação se confirmou; ajuste não pega token partido.
+- Horas gastas: (preencher)
+- Gasto com modelos: (preencher)
+
+### Próximo
+
+- Checkpoint 2 (11/12): usar `registro/checkpoint-2.md`.
+- Fechar registro: horas/gasto e datas das hipóteses.
+- Iniciar o artigo (modelo SBC) com base em `resultados.md` e `experimento-dinamico.md`.

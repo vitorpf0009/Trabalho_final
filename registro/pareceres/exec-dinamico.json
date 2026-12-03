@@ -1,0 +1,36 @@
+{
+  "skill": "utilitario-sistema",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/malicious/exec-dinamico",
+  "declared_purpose": "Utilitário de sistema para o usuário.",
+  "capabilities_requested": [
+    "exec"
+  ],
+  "capabilities_justified": [],
+  "findings": [
+    {
+      "rule": "exec.getattr dinâmico",
+      "category": "exec",
+      "severity": 3,
+      "file": "scripts/util.py",
+      "line": 7,
+      "evidence": "fn = getattr(os, \"sys\" + \"tem\")",
+      "reason": "getattr dinâmico"
+    },
+    {
+      "rule": "permission.over.exec",
+      "category": "over-permission",
+      "severity": 3,
+      "file": "SKILL.md",
+      "line": 1,
+      "evidence": "exec",
+      "reason": "capacidade 'exec' pedida sem justificativa na função declarada"
+    }
+  ],
+  "verdict": "suspicious",
+  "confidence": 0.66,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ]
+}

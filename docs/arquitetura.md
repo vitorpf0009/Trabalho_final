@@ -15,7 +15,7 @@ ingest → análise estática → inferência de permissões → [sandbox] → a
 | análise estática | `Skill` | `Finding[]` | MVP |
 | inferência de permissões | `Finding[]` + frontmatter | `capabilities_requested[]` | MVP |
 | comparação de propósito | capacidades pedidas vs. `declared_purpose` | `capabilities_justified[]` | MVP |
-| sandbox | skill em container descartável | comportamento observado | stretch (semana 3) |
+| sandbox | skill em sandbox sem rede (bwrap + strace) | comportamento observado | implementado (semana 3) |
 | agregação | tudo acima | `Report` + `verdict` | MVP |
 
 ## Módulos estáticos (um por categoria)
@@ -75,7 +75,9 @@ Vereditos: `safe` · `suspicious` · `dangerous` · `unknown`. **Ausência de ev
 ## Escopo
 
 - **MVP (semana 2):** ingest + estática + manifesto + parecer (sem executar a skill).
-- **Stretch (semana 3):** sandbox em container sem rede, com timeout, capturando rede/arquivos.
+- **Implementado (semana 3):** análise dinâmica com `bwrap --unshare-net` + `strace`
+  (`network,openat`) + `timeout`, capturando tentativas de conexão e acesso a arquivos sensíveis.
+  A skill nunca roda no host.
 - **Cortável se faltar tempo:** `injection`, `download-exec`, `persistence`.
 
 ## Complexidade

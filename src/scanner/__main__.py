@@ -14,10 +14,12 @@ def main(argv=None):
     )
     parser.add_argument("path", help="Pasta da skill ou arquivo .zip")
     parser.add_argument("--json", action="store_true", help="Saída em JSON (schema do parecer)")
+    parser.add_argument("--dynamic", action="store_true",
+                        help="Roda os scripts em sandbox sem rede (bwrap + strace)")
     args = parser.parse_args(argv)
 
     try:
-        report = analyze(args.path)
+        report = analyze(args.path, dynamic=args.dynamic)
     except (FileNotFoundError, NotADirectoryError) as exc:
         print(f"erro: {exc}", file=sys.stderr)
         return 2

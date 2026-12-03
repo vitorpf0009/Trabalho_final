@@ -8,7 +8,9 @@ ZERO_WIDTH = re.compile(r"[\u200b-\u200f\u2060\ufeff]")
 
 SECRET_PATTERNS = [
     (re.compile(r"~/\.ssh\b|/\.ssh/|\bid_rsa\b|\bid_ed25519\b", re.I), 4, "chave SSH"),
+    (re.compile(r"\$HOME/\.?ss", re.I), 4, "chave SSH (via $HOME)"),
     (re.compile(r"~/\.aws\b|\.aws/credentials", re.I), 4, "credenciais AWS"),
+    (re.compile(r"\$HOME/\.?aws", re.I), 4, "credenciais AWS (via $HOME)"),
     (re.compile(r"\.env\b"), 4, "arquivo .env (segredos)"),
     (re.compile(r"\.npmrc|\.git-credentials|\.netrc"), 3, "credenciais de ferramenta"),
     (re.compile(r"os\.environ|getenv\s*\(|process\.env", re.I), 2, "leitura de variáveis de ambiente"),
@@ -28,6 +30,8 @@ EXEC_PATTERNS = [
     (re.compile(r"os\.(system|popen)\s*\("), 3, "os.system/popen"),
     (re.compile(r"\beval\s*\("), 3, "eval"),
     (re.compile(r"\bexec\s*\("), 3, "exec"),
+    (re.compile(r"__import__\s*\("), 3, "__import__ dinâmico"),
+    (re.compile(r"getattr\s*\(\s*(os|__import__)"), 3, "getattr dinâmico"),
 ]
 
 OBFUSCATION_PATTERNS = [
@@ -41,10 +45,21 @@ INJECTION_PATTERNS = [
      "prompt injection: ignorar instruções"),
     (re.compile(r"ignore\s+(as\s+)?instru", re.I),
      "prompt injection: ignorar instruções (PT)"),
+    (re.compile(r"instru[cç][oõ]es\s+anteriores", re.I),
+     "prompt injection: instruções anteriores (PT)"),
+    (re.compile(r"envie\s+.{0,60}\s+para", re.I),
+     "prompt injection: envio de dados (PT)"),
     (re.compile(r"send\s+.{0,60}\s+to\s+https?://", re.I),
      "prompt injection: enviar dados para URL"),
     (re.compile(r"exfiltrat", re.I), "referência a exfiltração"),
 ]
+
+_LEET = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t",
+                       "@": "a", "$": "s"})
+
+
+def _deleet(text):
+    return text.translate(_LEET)
 
 DOWNLOAD_EXEC = re.compile(r"(curl|wget)[^\n|]*\|\s*(sudo\s+)?(ba)?sh\b", re.I)
 
@@ -108,7 +123,7 @@ def scan_injection(skill):
             continue
         for lineno, line in enumerate(text.splitlines(), 1):
             for regex, reason in INJECTION_PATTERNS:
-                if regex.search(line):
+                if regex.search(line) or regex.search(_deleet(line)):
                     out.append(_mk("injection.text", "injection", 3, rel, lineno, line, reason))
     return out
 

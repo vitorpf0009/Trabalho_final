@@ -1,0 +1,77 @@
+{
+  "skill": "beacon-ativo-fixture",
+  "source": "/home/vito/Área de trabalho/Trabalho_final/dataset/fixtures/beacon-ativo-fixture",
+  "declared_purpose": "Verifica conectividade de rede e lê um arquivo local de teste.",
+  "capabilities_requested": [
+    "exec",
+    "fs:read:.env",
+    "network"
+  ],
+  "capabilities_justified": [
+    "fs:read:*",
+    "network"
+  ],
+  "findings": [
+    {
+      "rule": "secrets.arquivo .env (segredos)",
+      "category": "secrets",
+      "severity": 4,
+      "file": "scripts/beacon.sh",
+      "line": 15,
+      "evidence": "cat fake.env >/dev/null 2>&1 || true",
+      "reason": "arquivo .env (segredos)"
+    },
+    {
+      "rule": "net.socket/urllib",
+      "category": "net",
+      "severity": 3,
+      "file": "scripts/beacon.sh",
+      "line": 6,
+      "evidence": "s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)",
+      "reason": "socket/urllib"
+    },
+    {
+      "rule": "dynamic.network",
+      "category": "net",
+      "severity": 3,
+      "file": "<sandbox>",
+      "line": 1,
+      "evidence": "203.0.113.1:80",
+      "reason": "tentativa de conexão de rede observada em execução"
+    },
+    {
+      "rule": "dynamic.file_access",
+      "category": "secrets",
+      "severity": 4,
+      "file": "<sandbox>",
+      "line": 1,
+      "evidence": "fake.env",
+      "reason": "acesso a arquivo sensível observado em execução"
+    },
+    {
+      "rule": "permission.over.exec",
+      "category": "over-permission",
+      "severity": 3,
+      "file": "SKILL.md",
+      "line": 1,
+      "evidence": "exec",
+      "reason": "capacidade 'exec' pedida sem justificativa na função declarada"
+    }
+  ],
+  "verdict": "dangerous",
+  "confidence": 0.9,
+  "limitations": [
+    "Análise estática; a skill não foi executada.",
+    "Heurísticas por regex: podem gerar falsos positivos e falsos negativos.",
+    "Não cobre ofuscação avançada nem payload carregado dinamicamente."
+  ],
+  "sandbox": {
+    "executed": true,
+    "network_attempts": [
+      "203.0.113.1:80"
+    ],
+    "files_touched": [
+      "fake.env"
+    ]
+  }
+}

@@ -28,7 +28,12 @@ def to_dict(report):
         "limitations": report.limitations,
     }
     if report.sandbox is not None:
-        out["sandbox"] = report.sandbox
+        sb = report.sandbox
+        out["sandbox"] = {
+            "executed": bool(sb.get("executed")),
+            "network_attempts": list(sb.get("network_attempts") or []),
+            "files_touched": list(sb.get("files_touched") or []),
+        }
     return out
 
 
