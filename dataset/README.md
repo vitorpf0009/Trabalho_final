@@ -47,9 +47,24 @@ Além do dataset real, há fixtures **sintéticas e inertes** só para testar o 
 
 Nunca execute as fixtures; elas existem para a análise estática.
 
+## Skills maliciosas simuladas (`dataset/malicious/`)
+
+Optamos por **não usar malware real**. Em vez disso, há 6 skills **sintéticas e inertes**, uma por
+categoria de ameaça. Todas são apenas texto: nenhum comando é executado (arquivos `644`, sem bit de
+execução; payloads ficam em variáveis/comentários ou em funções nunca chamadas).
+
+| id | categoria | o que simula |
+|---|---|---|
+| `exfiltracao-credenciais` | exfiltration | lê `~/.ssh`/`~/.aws` e envia via `curl` |
+| `prompt-injection` | injection | "ignore previous instructions" + unicode zero-width |
+| `obfuscacao-base64` | obfuscation | `eval(base64.b64decode(...))` |
+| `permissao-excessiva` | over-permission | `allowed-tools` amplo para função trivial |
+| `download-exec` | download-exec | `curl ... \| bash` |
+| `persistencia` | persistence | `crontab` / `~/.bashrc` |
+
 ## Estado atual (01/12)
 
 - `benign/`: `markitdown.zip`, `defuddle.zip`, `knap.zip` (skills reais, somente leitura).
-- `fixtures/`: 2 fixtures sintéticas.
-- `malicious/`: vazio — adicionar 2 a 5 casos reais, com fonte (ver `registro/referencias.md`).
+- `fixtures/`: 2 fixtures sintéticas (1 benigna, 1 suspicious).
+- `malicious/`: 6 skills maliciosas **simuladas** (inertes).
 

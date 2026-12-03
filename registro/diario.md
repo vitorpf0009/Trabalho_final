@@ -26,7 +26,9 @@ Registro contínuo. Cada previsão é anotada **antes** da etapa a que se refere
 - `registro/exemplo-parecer.md` — parecer preenchido de exemplo.
 - `dataset/` — 3 skills benignas reais zipadas (markitdown, defuddle, knap) + 2 fixtures
   sintéticas inertes + `labels.csv` preenchido + README.
-- Pendente: adicionar 2 a 5 skills maliciosas/suspeitas reais em `dataset/malicious/`.
+- `dataset/malicious/` — 6 skills maliciosas **simuladas e inertes** (uma por categoria), em vez de
+  malware real: exfiltracao-credenciais, prompt-injection, obfuscacao-base64, permissao-excessiva,
+  download-exec e persistencia.
 
 ### Decisões
 
@@ -35,8 +37,8 @@ Registro contínuo. Cada previsão é anotada **antes** da etapa a que se refere
 - Prioridade das regras: secrets > net > exec > obfuscation. `injection`, `download-exec`,
   `persistence` e `over-permission` são cortáveis.
 - Veredito: `unknown` nunca equivale a `safe`; `limitations` sempre preenchido.
-- Dataset: golden set com 3 benignas reais + 2 fixtures sintéticas inertes, para medir detecção e
-  falso positivo sem usar malware real.
+- Dataset: 3 benignas reais + 2 fixtures + 6 skills maliciosas **simuladas e inertes** (uma por
+  categoria). Decisão de não usar malware real por segurança e por não expor o ambiente.
 
 ### O que aconteceu
 
@@ -53,5 +55,5 @@ Registro contínuo. Cada previsão é anotada **antes** da etapa a que se refere
 
 ### Próximo
 
-- Adicionar as skills maliciosas/suspeitas reais com fonte em `dataset/malicious/`.
+- Implementar o scanner estático (qua 02/12) e medir detecção contra as 6 simulações.
 - Preencher horas/gasto acima e commitar o dataset.
